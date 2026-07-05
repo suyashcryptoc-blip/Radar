@@ -25,8 +25,13 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        debug {
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 
@@ -72,6 +77,9 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
+    // Navigation Compose
+    implementation("androidx.navigation:navigation-compose:2.7.5")
+
     // Hilt
     implementation(libs.hilt.android)
     kapt(libs.hilt.compiler)
@@ -84,6 +92,9 @@ dependencies {
 
     // Location Services
     implementation(libs.play.services.location)
+
+    // Activity Result API
+    implementation("androidx.activity:activity-ktx:1.8.0")
 
     // Testing
     testImplementation(libs.junit)
