@@ -16,8 +16,9 @@ A modern Android application that displays real-time GPS speed with an animated 
   - Speed history
 - **Settings Screen**: Configure app preferences
 - **Dark Mode Support**: Automatic dark theme based on system settings
-- **Location Permission Handling**: Proper permission management for GPS
+- **Location Permission Handling**: Proper permission management for GPS (using Activity Result API)
 - **Room Database Integration**: Store speed data for analysis
+- **Navigation Compose**: Modern navigation with multiple screens (Home, Settings, History ready)
 
 ## Technology Stack
 
@@ -27,7 +28,9 @@ A modern Android application that displays real-time GPS speed with an animated 
 - **Architecture**: MVVM with Dependency Injection (Hilt)
 - **Database**: Room Database
 - **Location Services**: Google Play Services Location
-- **Build System**: Gradle with Kotlin DSL
+- **Navigation**: Navigation Compose
+- **Permissions**: Activity Result API
+- **Build System**: Gradle with Kotlin DSL (8.2.0)
 
 ## Project Structure
 
@@ -40,6 +43,8 @@ app/src/main/
 │   │   │   └── SettingsScreen.kt
 │   │   ├── components/
 │   │   │   └── Speedometer.kt
+│   │   ├── navigation/
+│   │   │   └── NavGraph.kt
 │   │   └── theme/
 │   │       ├── Theme.kt
 │   │       ├── Color.kt
@@ -56,6 +61,10 @@ app/src/main/
 │   │   │   └── RadarDatabase.kt
 │   │   └── repository/
 │   │       └── SpeedRepository.kt
+│   ├── service/
+│   │   └── TrackingService.kt (Sprint 2)
+│   ├── util/
+│   │   └── NotificationHelper.kt (Sprint 2)
 │   ├── di/
 │   │   └── AppModule.kt
 │   ├── MainActivity.kt
@@ -93,7 +102,9 @@ app/src/main/
 The app requires the following permissions:
 - `ACCESS_FINE_LOCATION`: Precise location (GPS)
 - `ACCESS_COARSE_LOCATION`: Approximate location
-- `ACCESS_BACKGROUND_LOCATION`: Background location (optional, for future features)
+- `FOREGROUND_SERVICE`: For background tracking (Android 12+)
+
+**Note**: `ACCESS_BACKGROUND_LOCATION` is NOT requested at install time. It will only be requested if user enables background tracking in Settings (Sprint 2 feature).
 
 ## Architecture
 
@@ -104,6 +115,32 @@ The app follows MVVM architecture with the following layers:
 - **Repository Layer**: Abstracts data sources
 - **Data Layer**: Local database and API interactions
 - **GPS Layer**: Location tracking and permission handling
+- **Service Layer**: Background tracking service (Sprint 2)
+
+## Build Configuration
+
+### Debug Build
+- No minification (fast build)
+- Debugging symbols included
+
+### Release Build
+- Code minification enabled
+- Resource shrinking enabled
+- ProGuard obfuscation applied
+
+To build release APK:
+```bash
+./gradlew assembleRelease
+```
+
+## Sprint 2 Improvements
+
+See [SPRINT_2_IMPROVEMENTS.md](SPRINT_2_IMPROVEMENTS.md) for detailed planning on:
+- ✅ Location permission split (background vs foreground)
+- ✅ Navigation Compose integration
+- ✅ Build optimization with minification
+- ✅ Activity Result API for permissions
+- 🚧 Foreground Service for background tracking (scaffolding done)
 
 ## Future Enhancements
 
@@ -113,7 +150,31 @@ The app follows MVVM architecture with the following layers:
 - Export trip data
 - Map visualization
 - Cloud synchronization
+- Trip history with filtering
+- Statistics and analytics
+- Leaderboard features
+
+## Testing
+
+```bash
+# Build debug APK
+./gradlew assembleDebug
+
+# Build release APK
+./gradlew assembleRelease
+
+# Run unit tests
+./gradlew test
+
+# Run instrumented tests
+./gradlew connectedAndroidTest
+```
 
 ## License
 
 MIT License
+
+---
+
+**Last Updated**: Sprint 1  
+**Next Review**: Sprint 2 planning
