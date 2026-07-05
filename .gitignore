@@ -1,0 +1,78 @@
+# Gradle files
+.gradle/
+build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log/OS Files
+*.log
+.DS_Store
+
+# Android Studio generated files and folders
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Android Studio/IntelliJ
+*.iml
+.idea/
+capturesettings.json
+
+# Keystore files
+*.jks
+*.keystore
+
+# External native build folder generated in Android Studio 2.2 and later
+.externalNativeBuild
+.cxx/
+
+# Generated files
+binaries/
+.navigation/
+*.ipr
+*.iws
+
+# Local env file
+.env
+.env.local
+.env.*.local
+
+# Android Studio files
+/.idea/
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Kotlin
+kt_builtins.bin
+
+# Generated classes
+.class
+*.class
+*.jar
+*.war
+*.ear
+*.aar
+.mtj.tmp/
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
